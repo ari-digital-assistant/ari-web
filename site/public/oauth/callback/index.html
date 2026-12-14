@@ -9,6 +9,21 @@
   <main>
     <h1>Almost there</h1>
     <p>Return to the Ari app to finish signing in.</p>
+    <p id="desktop" hidden>If Ari doesn't open by itself, <a id="open" href="#">open Ari</a>.</p>
   </main>
+  <script>
+    // On Android an App Link takes this address straight to Ari, so the page
+    // only shows when that didn't happen. A computer's browser always lands
+    // here: pass the sign-in on to Ari for Linux, which claims the
+    // dev.heyari.ari link type. Browsers that won't follow it unasked follow
+    // the link when it's clicked.
+    (function () {
+      if (/Android/i.test(navigator.userAgent) || !location.search) return;
+      var link = "dev.heyari.ari://oauth/callback" + location.search;
+      document.getElementById("open").href = link;
+      document.getElementById("desktop").hidden = false;
+      location.replace(link);
+    })();
+  </script>
 </body>
 </html>

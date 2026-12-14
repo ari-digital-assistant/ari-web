@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The sign-in callback page (`/oauth/callback`) passes a computer's sign-in on to Ari for
+  Linux through its `dev.heyari.ari` link type, with an "open Ari" link for browsers that
+  won't follow it unasked. On Android the App Link still catches the address first.
+
 - `POST /api/bug/<id>/status` tells the app how many people have replied on a report's
   issue, so it can let the tester know. It asks for the report's delete token, as
   withdrawing does, and leaves bots' comments out of the count.
