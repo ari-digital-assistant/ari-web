@@ -36,6 +36,8 @@ import {
   replyCount,
   route,
   originSecretOk,
+  repoFor,
+  deviceLine,
 } from './report.mjs';
 import {
   installationToken,
@@ -62,7 +64,13 @@ const REGION = process.env.AWS_REGION;
 const BUCKET = process.env.BUCKET;
 const TABLE = process.env.TABLE;
 const SECRET_ID = process.env.SECRET_ID;
+// Android's issues go to REPO, the desktop's to DESKTOP_REPO. REPO also
+// decides who may read the reports pages.
 const REPO = process.env.REPO;
+const REPOS = {
+  android: REPO,
+  desktop: process.env.DESKTOP_REPO ?? 'ari-digital-assistant/ari-desktop',
+};
 const REPORTS_BASE_URL = process.env.REPORTS_BASE_URL ?? 'https://heyari.dev/reports';
 const SITE = process.env.SITE_URL ?? 'https://heyari.dev';
 const SESSION_SECRET = process.env.SESSION_SECRET;
@@ -252,7 +260,7 @@ async function finaliseReport(id) {
   const creds = await githubCredentials();
   const token = await installationToken(creds);
   const filedAt = new Date().toISOString();
-  const issue = await createIssue(token, REPO, {
+  const issue = await createIssue(token, repoFor(item.report.platform, REPOS), {
     title: issueTitle(item.report),
     body: issueBody(item.report, id, filedAt, REPORTS_BASE_URL),
     labels: ['bug', 'from-app', `${item.report.app.buildType}-build`],
@@ -301,8 +309,9 @@ async function deleteReport(id, token) {
     // and always closed: the report is gone, so there is nothing left to
     // act on. Replies stay readable on a closed issue, and a maintainer can
     // reopen it.
-    const comments = await issueComments(ghToken, REPO, item.issueNumber);
-    await updateIssue(ghToken, REPO, item.issueNumber, {
+    const repo = repoFor(item.report?.platform, REPOS);
+    const comments = await issueComments(ghToken, repo, item.issueNumber);
+    await updateIssue(ghToken, repo, item.issueNumber, {
       title: 'Withdrawn bug report',
       body: redactedBody(id, new Date().toISOString(), comments.length > 0),
       state: 'closed',
@@ -329,7 +338,7 @@ async function reportStatus(id, token) {
 
   const creds = await githubCredentials();
   const ghToken = await installationToken(creds);
-  const comments = await issueComments(ghToken, REPO, item.issueNumber, 100);
+  const comments = await issueComments(ghToken, repoFor(item.report?.platform, REPOS), item.issueNumber, 100);
   return reply(200, { replies: replyCount(comments) });
 }
 
@@ -423,7 +432,7 @@ async function listReports() {
       issueNumber: item.issueNumber ?? null,
       issueUrl: item.issueUrl ?? null,
       description: item.report?.description ?? '',
-      device: `${item.report?.device?.model ?? '?'} · Android ${item.report?.device?.androidVersion ?? '?'}`,
+      device: deviceLine(item.report),
       appVersion: item.report?.app?.version ?? null,
       attachments: (item.report?.attachments ?? []).map((a) => a.kind),
       hasPrivateNote: Boolean(item.report?.privateNote),

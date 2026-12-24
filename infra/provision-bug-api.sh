@@ -21,6 +21,7 @@ BUCKET="${BUCKET:-heyari-bug-reports}"
 TABLE="${TABLE:-heyari-bug-reports}"
 SECRET_ID="${SECRET_ID:-heyari/bugbot}"
 REPO="${REPO:-ari-digital-assistant/ari-android}"
+DESKTOP_REPO="${DESKTOP_REPO:-ari-digital-assistant/ari-desktop}"
 REPORTS_BASE_URL="${REPORTS_BASE_URL:-https://heyari.dev/reports}"
 SITE_URL="${SITE_URL:-https://heyari.dev}"
 API_NAME="heyari-report-api"            # shared with /api/report, on purpose
@@ -235,9 +236,9 @@ else
 fi
 
 aws lambda update-function-configuration --function-name "$FUNCTION_NAME" --region "$REGION" \
-  --environment "Variables={BUCKET=$BUCKET,TABLE=$TABLE,SECRET_ID=$SECRET_ID,REPO=$REPO,REPORTS_BASE_URL=$REPORTS_BASE_URL,SITE_URL=$SITE_URL,ORIGIN_SECRET=$ORIGIN_SECRET,SESSION_SECRET=$SESSION_SECRET,OAUTH_CLIENT_ID=$OAUTH_CLIENT_ID,OAUTH_CLIENT_SECRET=$OAUTH_CLIENT_SECRET}" >/dev/null
+  --environment "Variables={BUCKET=$BUCKET,TABLE=$TABLE,SECRET_ID=$SECRET_ID,REPO=$REPO,DESKTOP_REPO=$DESKTOP_REPO,REPORTS_BASE_URL=$REPORTS_BASE_URL,SITE_URL=$SITE_URL,ORIGIN_SECRET=$ORIGIN_SECRET,SESSION_SECRET=$SESSION_SECRET,OAUTH_CLIENT_ID=$OAUTH_CLIENT_ID,OAUTH_CLIENT_SECRET=$OAUTH_CLIENT_SECRET}" >/dev/null
 aws lambda wait function-updated-v2 --function-name "$FUNCTION_NAME" --region "$REGION"
-echo "set BUCKET=$BUCKET TABLE=$TABLE SECRET_ID=$SECRET_ID REPO=$REPO"
+echo "set BUCKET=$BUCKET TABLE=$TABLE SECRET_ID=$SECRET_ID REPO=$REPO DESKTOP_REPO=$DESKTOP_REPO"
 
 # The rate limiter bounds what one install can do; this bounds what the whole
 # internet can do if the origin secret ever leaks.

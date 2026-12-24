@@ -18,6 +18,8 @@ import {
   MAX_BODY_BYTES,
   route,
   originSecretOk,
+  repoFor,
+  deviceLine,
 } from '../functions/bugreport/report.mjs';
 
 import { appJwt } from '../functions/bugreport/github.mjs';
@@ -247,6 +249,55 @@ describe('the public issue', () => {
     expect(redactedBody('r_abc', 'now', true)).toContain('The replies below are kept');
     expect(redactedBody('r_abc', 'now', true)).toContain('so it is closed');
     expect(redactedBody('r_abc', 'now', false)).toContain('Nobody had replied, so it is closed');
+  });
+});
+
+describe('platforms', () => {
+  const computer = () => ({
+    ...good(),
+    platform: 'linux',
+    app: { version: '0.3.0', buildType: 'debug' },
+    device: { model: 'LENOVO ThinkPad X1', os: 'Arch Linux · 7.3.10 · GNOME · wayland', chip: 'Intel Core Ultra 7' },
+  });
+  const repos = { android: 'ari-digital-assistant/ari-android', desktop: 'ari-digital-assistant/ari-desktop' };
+  const filed = '2026-12-24T09:00:00Z';
+  const base = 'https://heyari.dev/reports';
+
+  it('takes a report with no platform as a phone', () => {
+    const { report } = validate(good());
+    expect(report.platform).toBe('android');
+    expect(repoFor(report.platform, repos)).toBe('ari-digital-assistant/ari-android');
+  });
+
+  it('files a computer on the desktop repository, naming its system', () => {
+    const r = validate(computer());
+    expect(r.ok).toBe(true);
+    expect(r.report.device.os).toBe('Arch Linux · 7.3.10 · GNOME · wayland');
+    expect(r.report.device.androidVersion).toBeNull();
+    expect(repoFor(r.report.platform, repos)).toBe('ari-digital-assistant/ari-desktop');
+    const body = issueBody(r.report, 'r_abc', filed, base);
+    expect(body).toContain('LENOVO ThinkPad X1 · Intel Core Ultra 7 · Arch Linux · 7.3.10 · GNOME · wayland');
+    expect(body).not.toContain('Android');
+    expect(body).not.toContain('Battery');
+    expect(body).not.toContain('Permissions');
+  });
+
+  it('wants the system each platform names', () => {
+    const noOs = computer();
+    delete noOs.device.os;
+    expect(validate(noOs)).toEqual({ ok: false, reason: 'device.os is required' });
+    const noRelease = good();
+    delete noRelease.device.androidVersion;
+    expect(validate(noRelease)).toEqual({ ok: false, reason: 'device.androidVersion is required' });
+  });
+
+  it('refuses a platform it does not know', () => {
+    expect(validate({ ...good(), platform: 'windows' })).toEqual({ ok: false, reason: 'unknown platform' });
+  });
+
+  it('shows a report stored before platforms existed as a phone', () => {
+    expect(deviceLine({ device: { model: 'Pixel 8', androidVersion: '16' } })).toBe('Pixel 8 · Android 16');
+    expect(deviceLine(undefined)).toBe('? · Android ?');
   });
 });
 

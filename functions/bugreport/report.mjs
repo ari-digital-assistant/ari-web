@@ -22,6 +22,17 @@ export const ATTACHMENT_KINDS = {
   'all-audio': { ext: 'zip', contentType: 'application/zip' },
 };
 
+// Which Ari a report comes from. It decides which repository the issue is
+// filed on and what the device block says. A report with none is from a
+// phone: every Android build before the field existed sends none.
+export const PLATFORMS = ['android', 'linux'];
+
+/**
+ * The repository a platform's issues go to. `repos` holds the configured
+ * names: Android's and the desktop's.
+ */
+export const repoFor = (platform, repos) => (platform === 'linux' ? repos.desktop : repos.android);
+
 export const LIMITS = {
   description: 4000,
   privateNote: 4000,
@@ -77,11 +88,19 @@ export function validate(raw) {
   const version = str(app.version, 32);
   if (!version) return fail('app.version is required');
 
+  const platform = raw.platform ?? 'android';
+  if (!PLATFORMS.includes(platform)) return fail('unknown platform');
+
   const device = raw.device;
   if (device === null || typeof device !== 'object') return fail('device is required');
   const model = str(device.model, 64);
-  const androidVersion = str(device.androidVersion, 16);
-  if (!model || !androidVersion) return fail('device.model and device.androidVersion are required');
+  if (!model) return fail('device.model is required');
+  // A phone names its Android release, a computer its system: distribution,
+  // kernel, desktop and session.
+  const androidVersion = platform === 'android' ? str(device.androidVersion, 16) : null;
+  const os = platform === 'linux' ? str(device.os, 128) : null;
+  if (platform === 'android' && !androidVersion) return fail('device.androidVersion is required');
+  if (platform === 'linux' && !os) return fail('device.os is required');
 
   const attachments = [];
   const rawAttachments = raw.attachments ?? [];
@@ -127,6 +146,7 @@ export function validate(raw) {
     ok: true,
     report: {
       installId,
+      platform,
       description,
       // Never published. Written to the private prefix beside the attachments
       // so a reporter has somewhere to put a hostname or an address.
@@ -150,6 +170,7 @@ export function validate(raw) {
       device: {
         model,
         androidVersion,
+        os,
         chip: str(device.chip, 64) || null,
         cpuFeatures,
         fingerprint: str(device.fingerprint, 200) || null,
@@ -220,6 +241,18 @@ export function issueTitle(report) {
   return firstLine.length <= 80 ? firstLine : `${firstLine.slice(0, 77)}...`;
 }
 
+/**
+ * The device and its system on one line, as the issue and the maintainers'
+ * list show it. A report stored before `platform` existed is a phone's.
+ */
+export function deviceLine(report) {
+  const device = report?.device ?? {};
+  const system = report?.platform === 'linux'
+    ? (device.os ?? '?')
+    : `Android ${device.androidVersion ?? '?'}`;
+  return `${device.model ?? '?'}${device.chip ? ` · ${device.chip}` : ''} · ${system}`;
+}
+
 const yesNo = (v) => (v === null ? 'unknown' : v ? 'yes' : 'no');
 const orDash = (v) => v ?? '—';
 
@@ -233,6 +266,7 @@ const orDash = (v) => v ?? '—';
  */
 export function issueBody(report, reportId, filedAt, reportsBaseUrl) {
   const { app, setup, device } = report;
+  const phone = report.platform !== 'linux';
   const skills = report.skills.length
     ? report.skills.map((s) => `${s.id} ${s.version ?? '?'}`).join(', ')
     : 'none installed';
@@ -253,13 +287,15 @@ export function issueBody(report, reportId, filedAt, reportsBaseUrl) {
     `Skills: ${skills}`,
     '',
     '### Device',
-    `${device.model}${device.chip ? ` · ${device.chip}` : ''} · Android ${device.androidVersion}`,
+    deviceLine(report),
     device.fingerprint,
     `RAM free ${orDash(device.ramFreeMb)} MB · storage free ${orDash(device.storageFreeMb)} MB` +
       `${device.network ? ` · ${device.network}` : ''}`,
     device.cpuFeatures.length ? `CPU features: ${device.cpuFeatures.join(', ')}` : null,
-    `Battery optimisation exempt: ${yesNo(device.batteryExempt)}`,
-    `Permissions: ${device.permissions.length ? device.permissions.join(', ') : 'none granted'}`,
+    // Battery exemption and runtime permissions are Android's; a computer has
+    // neither, and "unknown" on every desktop issue would only be noise.
+    phone ? `Battery optimisation exempt: ${yesNo(device.batteryExempt)}` : null,
+    phone ? `Permissions: ${device.permissions.length ? device.permissions.join(', ') : 'none granted'}` : null,
   ].filter((l) => l !== null);
 
   if (report.stackTrace) {
