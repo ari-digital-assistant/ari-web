@@ -22,5 +22,8 @@
   },
   "devDependencies": {
     "vitest": "^3.2.4"
+  },
+  "overrides": {
+    "css-select": "^7.0.0"
   }
 }
