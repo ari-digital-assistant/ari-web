@@ -37,6 +37,11 @@ describe('/delete-data', () => {
     expect(html).toMatch(/Kept/i);
   });
 
+  it('covers reports about an answer or a skill', () => {
+    expect(html).toContain('If you reported an answer or a skill');
+    expect(html).toContain('/privacy/#answer-reports');
+  });
+
   it('states the retention period', () => {
     expect(html).toMatch(/90 days/);
   });

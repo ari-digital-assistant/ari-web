@@ -5,9 +5,10 @@ import FriendlyBadge from '../components/FriendlyBadge.astro';
 <Base title="Privacy — Ari" description="How Ari keeps your voice and your data on your device: private by default, cloud by choice.">
   <article class="privacy-page wrap">
     <header class="pp-hero">
-      <span class="eyebrow">Privacy</span>
+      <span class="eyebrow">Privacy policy</span>
       <h1>Here's the deal with your data.</h1>
       <p class="lede">Most voice assistants ship your voice off to a data centre and ask you to trust the privacy policy. Ari mostly doesn't need to — the hard work happens right on your device. And on the rare occasion something does use the internet, Ari tells you. No small print, no surprises.</p>
+      <p class="pp-who">This is the privacy policy for Ari, made by Keith Vassallo. Questions go to <a href="mailto:privacy@heyari.dev">privacy@heyari.dev</a>.</p>
     </header>
 
     <section class="pp-block">
@@ -20,16 +21,32 @@ import FriendlyBadge from '../components/FriendlyBadge.astro';
       <p>Here's the honest bit. A few things do use the network, but always because you asked them to:</p>
       <ul>
         <li><strong>Cloud assistants.</strong> Plug in ChatGPT, Claude or Gemini for the big questions and your question goes to that provider, with your own API key. Entirely optional.</li>
+        <li><strong>Cloud transcription.</strong> Under Settings &rsaquo; Speech to text you can have OpenAI, a server of your own, or another speech app on your phone turn your speech into text instead of Ari. Pick one and it gets the audio of what you say to Ari after the wake word. It's off unless you choose it.</li>
         <li><strong>Skills with a job to do.</strong> Asking for the weather or turning off the lights means talking to a weather service or your smart home. That's rather the point of them.</li>
         <li><strong>Maps, when you set up a place.</strong> Telling Ari to listen at a particular place shows you a map, and those tiles come from OpenFreeMap. Fetching them tells that service roughly which area you're looking at — and it opens where you are, so that's the first thing it sees. The place you save, and the fence Ari draws around it, stay on your phone.</li>
+        <li><strong>Your other devices, once you pair them.</strong> Pair your phone with Ari on a computer and the two share what they need to work together, such as a conversation you hand over, or your alarms and timers. It goes straight from one to the other over your own network or Bluetooth, encrypted, and never through us.</li>
         <li><strong>Recordings, if you offer them.</strong> Ari can be asked to keep recordings of what it hears, and separately to contribute them so the wake word gets better at real voices. Both are off out of the box, and there is a section on it below.</li>
         <li><strong>Every skill is labelled.</strong> In the skills browser, each one is marked <em>on-device</em> or <em>uses-network</em> — so you know before you install, not after.</li>
       </ul>
     </section>
 
     <section class="pp-block">
+      <h2 id="permissions">What Ari can look at, if you let it</h2>
+      <p>Android asks you before Ari gets any of these, and Ari asks only when you turn on something that needs it. Say no and the rest of Ari carries on. None of it is sent to us.</p>
+      <ul>
+        <li><strong>Microphone.</strong> To hear the wake word, in the background and with the screen off if you want it to, and then what you ask. A notification shows whenever Ari is listening.</li>
+        <li><strong>Location.</strong> Listening at your places collects your location even when Ari is closed or not in use, to tell when you arrive and leave. That stays on your phone. Ask for the weather where you are and your location goes to the weather service, for that answer.</li>
+        <li><strong>Contacts.</strong> To find the person you named when you ask Ari to message someone. Ari looks up that name and nothing else.</li>
+        <li><strong>Text messages.</strong> To send a text when you ask, and only while Ari is your default assistant. Ari can't read your texts.</li>
+        <li><strong>Calendar and task lists.</strong> To add reminders to the calendar or list you choose, and to read back what's there when you ask.</li>
+        <li><strong>Notifications.</strong> To control what's playing and to reply to a message that has just arrived. Ari ignores notifications from anything that isn't a messaging app, and keeps who a message is from and how to answer it, never what it says.</li>
+        <li><strong>Camera and nearby devices.</strong> To scan the code when you pair a computer, and to find your paired devices over Bluetooth. Ari takes no pictures.</li>
+      </ul>
+    </section>
+
+    <section class="pp-block">
       <h2>No account. No telemetry. No kidding.</h2>
-      <p>There's nothing to sign up for — no profile, no login for the core assistant. And there's no analytics quietly counting your taps, no crash-reporter phoning home, no &ldquo;anonymous usage data&rdquo;. We checked: there isn't an analytics SDK anywhere in the app, because we never put one there. Nothing about your phone travels to us unless you set it going: a bug report you filled in and sent, or recordings you switched on sharing for. Both get a section of their own below. The one other thing we might hold is your email address, and only if you typed it into the tester form yourself.</p>
+      <p>There's nothing to sign up for — no profile, no login for the core assistant. And there's no analytics quietly counting your taps, no crash-reporter phoning home, no &ldquo;anonymous usage data&rdquo;. We checked: there isn't an analytics SDK anywhere in the app, because we never put one there. Nothing about your phone travels to us unless you set it going: a bug report you filled in and sent, a report about an answer or a skill, or recordings you switched on sharing for. Each gets a section of its own below. The one other thing we might hold is your email address, and only if you typed it into the tester form yourself.</p>
     </section>
 
     <section class="pp-block">
@@ -53,6 +70,13 @@ import FriendlyBadge from '../components/FriendlyBadge.astro';
       </ul>
       <p>The key that proves a report is yours is kept on your phone and nowhere else. That is deliberate — it means nobody else can withdraw your report — but it does mean that if you uninstall Ari, the 90-day deletion is what's left.</p>
       <p>The lawful basis for all of this is your consent, given by ticking that box, and you can withdraw it as described above. AWS processes the files on our behalf. GitHub hosts the public issue.</p>
+    </section>
+
+    <section class="pp-block">
+      <h2 id="answer-reports">If you report an answer or a skill</h2>
+      <p>You can report something Ari said, or a skill, from inside the app. Before anything goes, Ari shows you what it will send: the answer or the skill's name, the reason you picked, and any note you add. What you had just said goes too, unless you untick it. Ari's version number and the skill involved go with it.</p>
+      <p>It reaches us as an email. Nothing in it says who sent it, unless you wrote that in yourself. We use it to put the problem right, and we keep it until you ask us to delete it: write to <a href="mailto:privacy@heyari.dev">privacy@heyari.dev</a> and say what you reported and roughly when, so we can find it.</p>
+      <p>The lawful basis is your consent, given by tapping Send. AWS carries the email on our behalf.</p>
     </section>
 
     <section class="pp-block">
@@ -129,6 +153,9 @@ import FriendlyBadge from '../components/FriendlyBadge.astro';
 
   /* Blocks — reset the global section 72px padding to a tighter margin rhythm;
      keep prose ~65ch for readability. */
+  .pp-who{margin-top:16px; color:var(--muted)}
+  .pp-who a{color:var(--sun); font-weight:500}
+
   .pp-block{padding:0; margin-block:44px; max-width:65ch}
   .pp-block h2{font-size:clamp(24px,3vw,32px); line-height:1.12; margin-bottom:14px}
   .pp-block p{color:var(--ink)}

@@ -91,9 +91,9 @@ describe('the site stops contradicting itself about what is held', () => {
     expect(privacy).toContain('If you contribute recordings');
   });
 
-  it('delete-data names every one of the three things held', () => {
+  it('delete-data names every one of the four things held', () => {
     const dd = readFileSync(new URL('../dist/delete-data/index.html', import.meta.url), 'utf8');
-    expect(dd).toContain('At most three things');
+    expect(dd).toContain('At most four things');
     expect(dd).toContain('Contributed recordings');
     expect(dd).toContain('If you applied to be a tester');
     expect(dd).toContain('/privacy/#recordings');

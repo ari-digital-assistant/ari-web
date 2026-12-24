@@ -36,6 +36,32 @@ describe('/privacy page', () => {
     // device, and the Play data safety form has to agree with this page.
     expect(html).toMatch(/OpenFreeMap/);
   });
+
+  it('calls itself a privacy policy and says who to write to', () => {
+    // Google wants the label in the body of the page, and a contact.
+    expect(html).toContain('This is the privacy policy for Ari, made by Keith Vassallo');
+    expect(html).toContain('mailto:privacy@heyari.dev');
+  });
+
+  it('names each kind of personal data the app asks Android for', () => {
+    // ari-android's manifest decides this list, and Play compares the two.
+    for (const label of [
+      'Microphone', 'Location', 'Contacts', 'Text messages',
+      'Calendar and task lists', 'Notifications', 'Camera and nearby devices',
+    ]) {
+      expect(html).toMatch(new RegExp(`<strong[^>]*>${label}\\.</strong>`));
+    }
+    expect(html).toContain('collects your location even when Ari is closed or not in use');
+  });
+
+  it('says cloud transcription sends audio, and is off unless chosen', () => {
+    expect(html).toContain('It\'s off unless you choose it.');
+  });
+
+  it('covers reports about an answer or a skill', () => {
+    expect(html).toMatch(/<h2[^>]*id="answer-reports"/);
+    expect(html).toContain('Nothing in it says who sent it');
+  });
 });
 
 describe('/privacy on bug reports', () => {
