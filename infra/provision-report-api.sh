@@ -108,7 +108,7 @@ if aws lambda get-function --function-name "$FUNCTION_NAME" --region "$REGION" >
   echo "updated code"
 else
   aws lambda create-function --function-name "$FUNCTION_NAME" --region "$REGION" \
-    --runtime nodejs22.x --handler index.handler \
+    --runtime nodejs26.x --handler index.handler \
     --role "arn:aws:iam::$ACCOUNT:role/$ROLE_NAME" \
     --zip-file "fileb://$ZIP" \
     --timeout 10 --memory-size 256 \
@@ -130,7 +130,7 @@ else
 fi
 
 aws lambda update-function-configuration --function-name "$FUNCTION_NAME" --region "$REGION" \
-  --environment "Variables={REPORT_FROM=$REPORT_FROM,REPORT_TO=$REPORT_TO,ORIGIN_SECRET=$ORIGIN_SECRET}" >/dev/null
+  --runtime nodejs26.x --environment "Variables={REPORT_FROM=$REPORT_FROM,REPORT_TO=$REPORT_TO,ORIGIN_SECRET=$ORIGIN_SECRET}" >/dev/null
 aws lambda wait function-updated-v2 --function-name "$FUNCTION_NAME" --region "$REGION"
 echo "set REPORT_FROM=$REPORT_FROM REPORT_TO=$REPORT_TO"
 

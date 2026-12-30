@@ -226,7 +226,7 @@ else
   # 15s and 512 MB: creating an issue is two GitHub round trips after a
   # Secrets Manager read, and a cold start pays for loading the AWS SDK.
   aws lambda create-function --function-name "$FUNCTION_NAME" --region "$REGION" \
-    --runtime nodejs22.x --handler index.handler \
+    --runtime nodejs26.x --handler index.handler \
     --role "arn:aws:iam::$ACCOUNT:role/$ROLE_NAME" \
     --zip-file "fileb://$ZIP" \
     --timeout 15 --memory-size 512 \
@@ -236,7 +236,7 @@ else
 fi
 
 aws lambda update-function-configuration --function-name "$FUNCTION_NAME" --region "$REGION" \
-  --environment "Variables={BUCKET=$BUCKET,TABLE=$TABLE,SECRET_ID=$SECRET_ID,REPO=$REPO,DESKTOP_REPO=$DESKTOP_REPO,REPORTS_BASE_URL=$REPORTS_BASE_URL,SITE_URL=$SITE_URL,ORIGIN_SECRET=$ORIGIN_SECRET,SESSION_SECRET=$SESSION_SECRET,OAUTH_CLIENT_ID=$OAUTH_CLIENT_ID,OAUTH_CLIENT_SECRET=$OAUTH_CLIENT_SECRET}" >/dev/null
+  --runtime nodejs26.x --environment "Variables={BUCKET=$BUCKET,TABLE=$TABLE,SECRET_ID=$SECRET_ID,REPO=$REPO,DESKTOP_REPO=$DESKTOP_REPO,REPORTS_BASE_URL=$REPORTS_BASE_URL,SITE_URL=$SITE_URL,ORIGIN_SECRET=$ORIGIN_SECRET,SESSION_SECRET=$SESSION_SECRET,OAUTH_CLIENT_ID=$OAUTH_CLIENT_ID,OAUTH_CLIENT_SECRET=$OAUTH_CLIENT_SECRET}" >/dev/null
 aws lambda wait function-updated-v2 --function-name "$FUNCTION_NAME" --region "$REGION"
 echo "set BUCKET=$BUCKET TABLE=$TABLE SECRET_ID=$SECRET_ID REPO=$REPO DESKTOP_REPO=$DESKTOP_REPO"
 
