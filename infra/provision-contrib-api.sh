@@ -183,7 +183,7 @@ else
   # 30s rather than the bug function's 15: a deletion pages through a prefix
   # that may hold thousands of clips, and each page is a list plus a delete.
   aws lambda create-function --function-name "$FUNCTION_NAME" --region "$REGION" \
-    --runtime nodejs22.x --handler index.handler \
+    --runtime nodejs26.x --handler index.handler \
     --role "arn:aws:iam::$ACCOUNT:role/$ROLE_NAME" \
     --zip-file "fileb://$ZIP" \
     --timeout 30 --memory-size 512 \
@@ -193,7 +193,7 @@ else
 fi
 
 aws lambda update-function-configuration --function-name "$FUNCTION_NAME" --region "$REGION" \
-  --environment "Variables={BUCKET=$BUCKET,TABLE=$TABLE,ORIGIN_SECRET=$ORIGIN_SECRET}" >/dev/null
+  --runtime nodejs26.x --environment "Variables={BUCKET=$BUCKET,TABLE=$TABLE,ORIGIN_SECRET=$ORIGIN_SECRET}" >/dev/null
 aws lambda wait function-updated-v2 --function-name "$FUNCTION_NAME" --region "$REGION"
 echo "set BUCKET=$BUCKET TABLE=$TABLE"
 
