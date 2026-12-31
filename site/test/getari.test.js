@@ -9,20 +9,21 @@ beforeAll(() => {
 }, 120000);
 
 describe('get ari section', () => {
-  it('has the section anchor and honest pre-release heading', () => {
+  it('has the section anchor and says Ari is out', () => {
     expect(html).toContain('id="get"');
-    expect(html).toContain('Not out yet');
+    expect(html).toContain('Out now on Android.');
   });
-  it('has a real Star-on-GitHub CTA and NO fake store links', () => {
-    expect(html).toContain('https://github.com/ari-digital-assistant');
-    expect(html).not.toMatch(/play\.google\.com|f-droid\.org\/[a-z]|apps\.apple\.com/i);
-    expect(html).toMatch(/coming soon/i);
+  it('links no store Ari is not in', () => {
+    expect(html).not.toMatch(/apps\.apple\.com/i);
   });
-  it('leads with the tester CTA, matching the hero', () => {
+  it('leads with Google Play, matching the hero, and offers the other ways in', () => {
     // Scoped to the card, because the hero further up the same page has its
     // own primary button and would satisfy a document-wide match.
     const card = html.slice(html.indexOf('id="get"'));
-    expect(card).toMatch(/class="btn btn-primary"[^>]*href="\/tester"/);
+    expect(card).toMatch(/class="btn btn-primary"[^>]*href="https:\/\/play\.google\.com\/store\/apps\/details\?id=dev\.heyari\.ari"/);
+    expect(card).toMatch(/class="btn btn-ghost"[^>]*href="https:\/\/f-droid\.org\/packages\/dev\.heyari\.ari\/"/);
     expect(card).toMatch(/class="btn btn-ghost"[^>]*href="https:\/\/github\.com/);
+    expect(card).toContain('href="https://github.com/ari-digital-assistant/ari-android/releases/latest"');
+    expect(card).toContain('href="/tester"');
   });
 });

@@ -13,13 +13,10 @@ describe('home hero', () => {
     expect(html).toContain('never');
     expect(html).toContain('phones home');
   });
-  it('leads with the tester CTA, which is what the project needs right now', () => {
-    expect(html).toMatch(/class="btn btn-primary"[^>]*href="\/tester"/);
-    expect(html).toContain('Become a tester');
-  });
-  it('keeps an honest pre-release GitHub CTA (no fake store links)', () => {
-    expect(html).toContain('Star on GitHub');
-    expect(html).not.toMatch(/play\.google\.com|f-droid\.org\/[a-z]/i);
+  it('leads with Google Play, then F-Droid', () => {
+    const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('id="get"'));
+    expect(hero).toMatch(/class="btn btn-primary"[^>]*href="https:\/\/play\.google\.com\/store\/apps\/details\?id=dev\.heyari\.ari"/);
+    expect(hero).toMatch(/class="btn btn-ghost"[^>]*href="https:\/\/f-droid\.org\/packages\/dev\.heyari\.ari\/"/);
   });
   it('shows the three trust markers', () => {
     for (const t of ['Runs offline', 'No telemetry', 'open-source']) expect(html).toContain(t);

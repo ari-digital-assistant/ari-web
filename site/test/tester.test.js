@@ -20,7 +20,7 @@ beforeAll(() => {
 }, 180000);
 
 describe('tester page', () => {
-  it('is reachable from the home hero', () => {
+  it('is reachable from the home page', () => {
     expect(home).toContain('href="/tester"');
     expect(home).toContain('Become a tester');
   });
@@ -73,8 +73,8 @@ describe('tester page', () => {
     expect(html).toContain('/privacy/#testing');
   });
 
-  it('makes no promise about a store listing that does not exist yet', () => {
-    expect(html).not.toMatch(/play\.google\.com|f-droid\.org\/[a-z]/i);
+  it('points at the released app for anyone who only wants that', () => {
+    expect(html).toContain('href="https://play.google.com/store/apps/details?id=dev.heyari.ari"');
   });
 });
 

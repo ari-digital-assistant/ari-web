@@ -9,10 +9,18 @@ Ari is an open-source, on-device digital assistant. Today that means Android
 
 ## Installing Ari
 
-Ari is pre-release, so it isn't in an app store yet. The way to get it is
-from [GitHub releases](https://github.com/ari-digital-assistant) — grab the
-latest APK and install it. F-Droid and Play Store listings are coming soon,
-for anyone who'd rather update through a store.
+Ari needs Android 10 or later. Get it from whichever of these you prefer:
+
+- [Google Play](https://play.google.com/store/apps/details?id=dev.heyari.ari),
+  which keeps it up to date.
+- [F-Droid](https://f-droid.org/packages/dev.heyari.ari/), which also
+  keeps it up to date. This version works without Google Play Services.
+- [GitHub releases](https://github.com/ari-digital-assistant/ari-android/releases/latest),
+  if you'd rather download the APK and update it yourself.
+
+Google Play's copy is signed differently from the other two, so they can't
+update each other. To switch to or from it, uninstall Ari first, which deletes
+its settings.
 
 There's no account to create and no sign-up screen. Install the app and
 you're in.
