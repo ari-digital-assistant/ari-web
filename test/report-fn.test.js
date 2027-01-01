@@ -67,7 +67,8 @@ describe('report payload validation', () => {
     // The app caps the same fields, so over-length means a crafted request.
     expect(validate({ ...good, text: 'x'.repeat(4001) }).ok).toBe(false);
     expect(validate({ ...good, text: 'x'.repeat(4000) }).ok).toBe(true);
-    expect(validate({ ...good, note: 'x'.repeat(1001) }).report.note).toBeNull();
+    expect(validate({ ...good, note: 'x'.repeat(2001) }).report.note).toBeNull();
+    expect(validate({ ...good, note: 'x'.repeat(2000) }).report.note).toHaveLength(2000);
     expect(validate({ ...good, skillId: 'x'.repeat(129) }).report.skillId).toBeNull();
   });
 

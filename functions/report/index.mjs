@@ -18,7 +18,7 @@ export const KINDS = ['response', 'skill'];
 // Per-field caps. The app's dialog shows the user the whole payload before it
 // sends, so these are a backstop against a crafted request rather than a limit
 // real users will meet.
-const LIMITS = { text: 4000, prompt: 4000, note: 1000, skillId: 128, appVersion: 32 };
+const LIMITS = { text: 4000, prompt: 4000, note: 2000, skillId: 128, appVersion: 32 };
 
 const str = (v, max) => (typeof v === 'string' && v.length <= max ? v.trim() : null);
 

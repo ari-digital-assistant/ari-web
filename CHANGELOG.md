@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   devices, and reports about an answer or a skill. The data deletion page covers those
   reports too.
 
+- A report about an answer or a skill takes a note of up to 2,000 characters, up from 1,000.
+
 - Bug reports from Ari for Linux. A report says which Ari it came from (`platform`:
   `android`, the default, or `linux`); a computer names its system as `device.os` in place
   of an Android version, and its issue goes to ari-desktop (`DESKTOP_REPO`) without the
