@@ -3,25 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Returning to Ari…</title>
+  <style>
+    body { font: 1.125rem/1.5 system-ui, sans-serif; margin: 3rem 1.5rem; text-align: center; }
+    #open { display: inline-block; padding: .75rem 2rem; border-radius: 2rem; background: #D8431C; color: #fff; font-weight: 600; text-decoration: none; }
+  </style>
 </head>
 <body>
   <main>
     <h1>Almost there</h1>
-    <p>Return to the Ari app to finish signing in.</p>
-    <p id="desktop" hidden>If Ari doesn't open by itself, <a id="open" href="#">open Ari</a>.</p>
+    <p id="return">Return to the Ari app to finish signing in.</p>
+    <div id="handover" hidden>
+      <p>If Ari doesn't open by itself, press the button to finish signing in.</p>
+      <p><a id="open" href="#">Open Ari</a></p>
+    </div>
   </main>
   <script>
-    // On Android an App Link takes this address straight to Ari, so the page
-    // only shows when that didn't happen. A computer's browser always lands
-    // here: pass the sign-in on to Ari for Linux, which claims the
-    // dev.heyari.ari link type. Browsers that won't follow it unasked follow
-    // the link when it's clicked.
+    // On Android an App Link takes this address straight to Ari, so a phone
+    // only shows this page when it isn't opening Ari's links. Naming the app
+    // reaches it anyway. Going back to Ari without doing so would cancel the
+    // sign-in. A computer's browser always lands here, and Ari for Linux
+    // claims the dev.heyari.ari link type. Browsers that won't follow either
+    // link unasked follow it when the button is pressed.
     (function () {
-      if (/Android/i.test(navigator.userAgent) || !location.search) return;
-      var link = "dev.heyari.ari://oauth/callback" + location.search;
+      if (!location.search) return;
+      var link = /Android/i.test(navigator.userAgent)
+        ? "intent://heyari.dev/oauth/callback" + location.search +
+          "#Intent;scheme=https;package=dev.heyari.ari;end"
+        : "dev.heyari.ari://oauth/callback" + location.search;
       document.getElementById("open").href = link;
-      document.getElementById("desktop").hidden = false;
+      document.getElementById("return").hidden = true;
+      document.getElementById("handover").hidden = false;
       location.replace(link);
     })();
   </script>

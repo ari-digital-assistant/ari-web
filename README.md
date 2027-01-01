@@ -10,8 +10,9 @@ everything else is files on S3.
   `/skills/<id>`, `/privacy`, `/tester`, `/delete-data`, `/404`). Its `public/`
   carries the App-Link surface:
   - `public/oauth/client/index.html` — IndieAuth **client_id** page.
-  - `public/oauth/callback/index.html` — OAuth **redirect_uri** landing page
-    (intercepted by the verified Android App Link in practice).
+  - `public/oauth/callback/index.html` — OAuth **redirect_uri** landing page.
+    Android's verified App Link normally opens Ari instead; the page passes the
+    sign-in on where it doesn't, and on computers.
   - `public/.well-known/assetlinks.json` — Android **Digital Asset Links**
     (`dev.heyari.ari` + signing-cert SHA-256 fingerprints).
 - `docs/` — VitePress documentation, served at `/docs`.

@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The sign-in callback page (`/oauth/callback`) has an Open Ari button on Android too, for a
+  phone that doesn't open Ari's links by itself. Before, it said to return to Ari, which
+  cancelled the sign-in.
+
 - The privacy page lists what Ari can look at on the phone and why (contacts, calendar, texts,
   notifications, location, camera and nearby devices), and covers cloud transcription, paired
   devices, and reports about an answer or a skill. The data deletion page covers those
